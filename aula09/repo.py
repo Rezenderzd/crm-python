@@ -1,0 +1,27 @@
+#repo se comporta como backend
+
+from pathlib import Path
+import json
+
+
+DATA_DIR = Path(__file__).resolve().parent/"data"
+DATA_DIR.mkdir(exist_ok=True) #cria uma pasta para armazenar o json
+DB_PATH = DATA_DIR/"leads.json" 
+
+def _load():
+    if not DB_PATH.exists():
+        return[]
+    
+    try:
+        return json.loads(DB_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    
+def _save(leads): #usa o _ para dizer que a função vai ser usada apenas nesse arquivo
+    DB_PATH.write_text(json.dumps(leads, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def create_lead(lead_dict):
+    leads_loaded = _load() #1º vez retorna array vazio []
+    leads_loaded.append(lead_dict)
+    _save(leads_loaded)
+    
