@@ -5,5 +5,19 @@
     "email": "ab@gmail.com",
     "stage": "novo",
     "created": "2025-10-08"
+  },
+  {
+    "name": "raphael",
+    "company": "raphael company",
+    "email": "raphael@fiap.com.br",
+    "stage": "novo",
+    "created": "2025-10-15"
+  },
+  {
+    "name": "Fernando",
+    "company": "xp",
+    "email": "fefenandinho@gmail.com",
+    "stage": "novo",
+    "created": "2025-10-15"
   }
 ]
