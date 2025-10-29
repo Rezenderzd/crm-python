@@ -1,13 +1,3 @@
-from datetime import date
+STAGES = ["novo", "contato feito", "visita agendada", "proposta feita", "vendido ou alugado"]
 
-STAGES = ["novo"] #por enquanto só marcamos como "novo"
-
-def model_leads(name, company, email):
-    #Modelar/estruturar um lead como um dicionários simples
-    return{
-        "name": name,
-        "company": company,
-        "email": email,
-        "stage": "novo",
-        "created": date.today().isoformat()
-    }
+DEFAULT_STAGE = "novo"

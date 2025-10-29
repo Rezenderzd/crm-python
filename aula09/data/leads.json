@@ -19,5 +19,12 @@
     "email": "fefenandinho@gmail.com",
     "stage": "novo",
     "created": "2025-10-15"
+  },
+  {
+    "name": "nome",
+    "company": "empresa",
+    "email": "email@email.emal",
+    "stage": "novo",
+    "created": "2025-10-29"
   }
 ]

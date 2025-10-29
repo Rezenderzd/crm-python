@@ -1,17 +1,22 @@
-from stages import model_leads
-import repo
+from stages import DEFAULT_STAGE
+from model import Lead
+from repo import LeadRepository
+
+lead_backend = LeadRepository()
 
 def add_lead():
     name = input ("Nome: ")
     company = input ("Empresa: ")
     email = input("E-mail: ")
 
-    repo.create_lead(model_leads(name, company, email))
+    lead = Lead(name, company, email, DEFAULT_STAGE)
+    modeled_lead = lead.model_leads()
+    lead_backend.create_lead(modeled_lead)
     print("Lead adicionado")
 
 
 def list_leads():
-    leads = repo.read_leads()
+    leads = lead_backend.read_leads()
     if not leads:
         print ("Nenhum lead adicionado")
         return
@@ -25,7 +30,7 @@ def search_leads():
         print("Consulta vazia")
         return
     
-    leads = repo.read_leads()
+    leads = lead_backend.read_leads()
     results = []
     
     for i, lead in enumerate(leads):
@@ -40,7 +45,7 @@ def search_leads():
         print(f"{i+1:02d} | {lead["name"]:<20} | {lead["company"]:<20} | {lead["email"]:<20}")
 
 def export_leads():
-    path_csv = repo.export_csv()
+    path_csv = lead_backend.export_csv()
     if path_csv is None:
         print("Não foi possível exportar os leads como CSV...")
     else:
